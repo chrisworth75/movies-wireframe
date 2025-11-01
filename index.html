@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IMDB Movie Browser - Wireframe</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+      background-color: #282c34;
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    .App {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .App-header {
+      background-color: #20232a;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .header-top {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: #61dafb;
+      margin-bottom: 20px;
+      font-size: 2em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      background-color: #282c34;
+      color: #fff;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .nav-link:hover {
+      background-color: #61dafb;
+      color: #20232a;
+      transform: translateY(-2px);
+    }
+
+    .nav-link.active {
+      background-color: #61dafb;
+      color: #20232a;
+    }
+
+    main {
+      flex: 1;
+      padding: 30px 20px;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .search-controls {
+      margin-bottom: 30px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 300px;
+      padding: 12px;
+      font-size: 16px;
+      border: 2px solid #61dafb;
+      border-radius: 6px;
+      background-color: #20232a;
+      color: #fff;
+    }
+
+    .search-button, .generate-button {
+      padding: 12px 24px;
+      font-size: 16px;
+      background-color: #61dafb;
+      color: #20232a;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+
+    .search-button:hover, .generate-button:hover {
+      background-color: #4fa8c5;
+      transform: scale(1.05);
+    }
+
+    .generate-button:disabled {
+      background-color: #555;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .movies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 25px;
+    }
+
+    .movie-card {
+      background-color: #20232a;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .movie-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 12px rgba(97, 218, 251, 0.2);
+    }
+
+    .movie-poster {
+      width: 100%;
+      height: 200px;
+      background-color: #282c34;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      overflow: hidden;
+    }
+
+    .movie-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .movie-card h2 {
+      color: #61dafb;
+      font-size: 1.3em;
+      margin: 0;
+      flex: 1;
+    }
+
+    .rating {
+      background-color: #f5c518;
+      color: #000;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .movie-info {
+      color: #aaa;
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+
+    .movie-info p {
+      margin: 5px 0;
+    }
+
+    .year, .runtime, .genre, .votes {
+      font-size: 0.95em;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .add-button, .seen-button, .dismiss-button, .delete-button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .add-button {
+      background-color: #4caf50;
+      color: white;
+    }
+
+    .add-button:hover {
+      background-color: #45a049;
+    }
+
+    .seen-button {
+      background-color: #2196f3;
+      color: white;
+    }
+
+    .seen-button:hover {
+      background-color: #0b7dda;
+    }
+
+    .dismiss-button, .delete-button {
+      background-color: #f44336;
+      color: white;
+    }
+
+    .dismiss-button:hover, .delete-button:hover {
+      background-color: #da190b;
+    }
+
+    .star-rating {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .star-button {
+      background-color: #f5c518;
+      color: #000;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .star-button:hover {
+      background-color: #ffd54f;
+      transform: scale(1.1);
+    }
+
+    .cancel-rating {
+      background-color: #666;
+      color: white;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .cancel-rating:hover {
+      background-color: #777;
+    }
+
+    .loading, .error, .empty-recommendations {
+      text-align: center;
+      padding: 40px;
+      font-size: 1.2em;
+      color: #61dafb;
+    }
+
+    .error {
+      color: #f44336;
+    }
+
+    /* Top 100 List View */
+    .movies-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .list-item {
+      background-color: #20232a;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s;
+    }
+
+    .list-item:hover {
+      box-shadow: 0 8px 12px rgba(97, 218, 251, 0.2);
+    }
+
+    .list-item.highlighted {
+      background-color: #fef3c7 !important;
+      transition: background-color 1s ease-out;
+    }
+
+    .list-item.highlighted * {
+      color: #000 !important;
+    }
+
+    .list-rank {
+      font-size: 2em;
+      font-weight: bold;
+      color: #f5c518;
+      min-width: 60px;
+      text-align: center;
+    }
+
+    .list-poster {
+      width: 80px;
+      height: 80px;
+      background-color: #282c34;
+      border-radius: 8px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+
+    .list-content {
+      flex: 1;
+    }
+
+    .list-title {
+      color: #61dafb;
+      font-size: 1.4em;
+      margin-bottom: 8px;
+    }
+
+    .list-meta {
+      color: #aaa;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .list-rating {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .imdb-rating {
+      background-color: #f5c518;
+      color: #000;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .personal-rating-inline {
+      background-color: #61dafb;
+      color: #000;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .list-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .arrow-button {
+      background-color: #61dafb;
+      color: #20232a;
+      border: none;
+      border-radius: 6px;
+      width: 50px;
+      height: 40px;
+      font-size: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+
+    .arrow-button:hover:not(:disabled) {
+      background-color: #4fa8c5;
+      transform: scale(1.1);
+    }
+
+    .arrow-button:disabled {
+      background-color: #555;
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    .recommendations-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .recommendations-header h2 {
+      color: #61dafb;
+      margin: 0;
+    }
+
+    .recommendation-score {
+      background-color: #4caf50;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+
+    .recommendation-reason {
+      background-color: #282c34;
+      padding: 12px;
+      border-radius: 6px;
+      margin: 10px 0;
+      font-size: 14px;
+      line-height: 1.5;
+      border-left: 4px solid #61dafb;
+    }
+
+    @media (max-width: 768px) {
+      .movies-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .list-item {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .list-rank {
+        font-size: 3em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="App">
+    <header class="App-header">
+      <div class="header-top">
+        <h1>IMDB Movie Browser - Wireframe</h1>
+        <div class="nav-links">
+          <button class="nav-link" onclick="router.navigate('browse')">Browse Movies</button>
+          <button class="nav-link" onclick="router.navigate('top100')">🏆 My Top 100</button>
+          <button class="nav-link" onclick="router.navigate('recommendations')">💡 Recommendations</button>
+        </div>
+      </div>
+    </header>
+    <main id="main"></main>
+  </div>
+
+  <script>
+    console.log('[Wireframe] App initializing...')
+
+    // Sample movie data with fun animal themes
+    const SAMPLE_MOVIES = [
+      {
+        tconst: 'tt0000001',
+        primaryTitle: 'Fluffy Goes Shopping',
+        startYear: 2020,
+        runtimeMinutes: 95,
+        genres: 'Comedy,Adventure',
+        averageRating: 8.2,
+        numVotes: 15420,
+        emoji: '🛍️'
+      },
+      {
+        tconst: 'tt0000002',
+        primaryTitle: 'The Adventures of Captain Whiskers',
+        startYear: 2019,
+        runtimeMinutes: 112,
+        genres: 'Action,Adventure',
+        averageRating: 7.8,
+        numVotes: 23100,
+        emoji: '🐱'
+      },
+      {
+        tconst: 'tt0000003',
+        primaryTitle: 'Bark to the Future',
+        startYear: 2021,
+        runtimeMinutes: 98,
+        genres: 'Sci-Fi,Comedy',
+        averageRating: 8.5,
+        numVotes: 31250,
+        emoji: '🐕'
+      },
+      {
+        tconst: 'tt0000004',
+        primaryTitle: 'Penguin in the City',
+        startYear: 2018,
+        runtimeMinutes: 88,
+        genres: 'Drama,Comedy',
+        averageRating: 7.6,
+        numVotes: 12800,
+        emoji: '🐧'
+      },
+      {
+        tconst: 'tt0000005',
+        primaryTitle: 'The Great Hamster Escape',
+        startYear: 2022,
+        runtimeMinutes: 105,
+        genres: 'Thriller,Adventure',
+        averageRating: 8.1,
+        numVotes: 18900,
+        emoji: '🐹'
+      },
+      {
+        tconst: 'tt0000006',
+        primaryTitle: 'Owl in the Office',
+        startYear: 2020,
+        runtimeMinutes: 92,
+        genres: 'Comedy,Drama',
+        averageRating: 7.9,
+        numVotes: 14200,
+        emoji: '🦉'
+      },
+      {
+        tconst: 'tt0000007',
+        primaryTitle: 'Raccoon\'s Restaurant',
+        startYear: 2021,
+        runtimeMinutes: 110,
+        genres: 'Drama,Romance',
+        averageRating: 8.3,
+        numVotes: 27600,
+        emoji: '🦝'
+      },
+      {
+        tconst: 'tt0000008',
+        primaryTitle: 'The Dancing Bear',
+        startYear: 2019,
+        runtimeMinutes: 100,
+        genres: 'Musical,Comedy',
+        averageRating: 7.7,
+        numVotes: 16400,
+        emoji: '🐻'
+      },
+      {
+        tconst: 'tt0000009',
+        primaryTitle: 'Elephant Goes to School',
+        startYear: 2022,
+        runtimeMinutes: 95,
+        genres: 'Family,Comedy',
+        averageRating: 8.0,
+        numVotes: 21300,
+        emoji: '🐘'
+      },
+      {
+        tconst: 'tt0000010',
+        primaryTitle: 'Fox and the Freelancer',
+        startYear: 2020,
+        runtimeMinutes: 103,
+        genres: 'Drama,Comedy',
+        averageRating: 8.4,
+        numVotes: 25800,
+        emoji: '🦊'
+      }
+    ]
+
+    // LocalStorage management
+    const storage = {
+      get(key) {
+        const data = localStorage.getItem(`movies_wireframe_${key}`)
+        return data ? JSON.parse(data) : null
+      },
+      set(key, value) {
+        localStorage.setItem(`movies_wireframe_${key}`, JSON.stringify(value))
+      },
+      init() {
+        if (!this.get('movies')) {
+          this.set('movies', SAMPLE_MOVIES)
+        }
+        if (!this.get('watchlist')) {
+          this.set('watchlist', [])
+        }
+        if (!this.get('watched')) {
+          this.set('watched', [])
+        }
+        if (!this.get('recommendations')) {
+          this.set('recommendations', [])
+        }
+      }
+    }
+
+    // State management
+    const state = {
+      currentView: 'browse',
+      searchQuery: '',
+      ratingMovieId: null,
+      highlightedMovieId: null,
+      isGenerating: false
+    }
+
+    // API functions (using LocalStorage)
+    const api = {
+      getMovies() {
+        console.log('[API] getMovies')
+        const movies = storage.get('movies')
+        const watched = storage.get('watched')
+        const watchlist = storage.get('watchlist')
+
+        return movies.map(movie => ({
+          ...movie,
+          watched: watched.some(w => w.imdbId === movie.tconst),
+          inWatchlist: watchlist.some(w => w.imdbId === movie.tconst),
+          personalRating: watched.find(w => w.imdbId === movie.tconst)?.personalRating
+        }))
+      },
+
+      searchMovies(query) {
+        console.log('[API] searchMovies:', query)
+        const movies = this.getMovies()
+        const lowerQuery = query.toLowerCase()
+        return movies.filter(m =>
+          m.primaryTitle.toLowerCase().includes(lowerQuery) ||
+          m.genres.toLowerCase().includes(lowerQuery)
+        )
+      },
+
+      getTopRanked() {
+        console.log('[API] getTopRanked')
+        const watched = storage.get('watched')
+        const movies = storage.get('movies')
+
+        return watched
+          .sort((a, b) => a.ranking - b.ranking)
+          .map(w => {
+            const movie = movies.find(m => m.tconst === w.imdbId)
+            return movie ? { ...movie, ...w } : null
+          })
+          .filter(m => m !== null)
+      },
+
+      getRecommendations() {
+        console.log('[API] getRecommendations')
+        const recommendations = storage.get('recommendations')
+        const movies = storage.get('movies')
+        const watched = storage.get('watched')
+        const watchlist = storage.get('watchlist')
+
+        return recommendations.map(rec => {
+          const movie = movies.find(m => m.tconst === rec.imdbId)
+          return {
+            ...movie,
+            ...rec,
+            watched: watched.some(w => w.imdbId === rec.imdbId),
+            inWatchlist: watchlist.some(w => w.imdbId === rec.imdbId)
+          }
+        })
+      },
+
+      generateRecommendations() {
+        console.log('[API] generateRecommendations')
+        const movies = storage.get('movies')
+        const watched = storage.get('watched').map(w => w.imdbId)
+
+        // Get unwatched movies and add recommendation scores
+        const recommendations = movies
+          .filter(m => !watched.includes(m.tconst))
+          .map(m => ({
+            imdbId: m.tconst,
+            recommendationScore: Math.random() * 5 + 5, // Random score 5-10
+            recommendationReason: `Based on your love of animal adventures! Similar themes and highly rated by viewers who enjoyed your top picks.`
+          }))
+          .sort((a, b) => b.recommendationScore - a.recommendationScore)
+          .slice(0, 5)
+
+        storage.set('recommendations', recommendations)
+      },
+
+      dismissRecommendation(imdbId) {
+        console.log('[API] dismissRecommendation:', imdbId)
+        const recommendations = storage.get('recommendations')
+        storage.set('recommendations', recommendations.filter(r => r.imdbId !== imdbId))
+      },
+
+      addToWatchlist(imdbId) {
+        console.log('[API] addToWatchlist:', imdbId)
+        const watchlist = storage.get('watchlist')
+        if (!watchlist.some(w => w.imdbId === imdbId)) {
+          watchlist.push({ imdbId, priority: 5, notes: '', addedDate: new Date().toISOString() })
+          storage.set('watchlist', watchlist)
+        }
+      },
+
+      markAsWatched(imdbId, rating, ranking = null) {
+        console.log('[API] markAsWatched:', imdbId, rating, ranking)
+        const watched = storage.get('watched')
+        const existing = watched.find(w => w.imdbId === imdbId)
+
+        if (existing) {
+          existing.personalRating = rating
+          if (ranking !== null) {
+            existing.ranking = ranking
+          }
+        } else {
+          const newRanking = ranking !== null ? ranking : watched.length + 1
+          watched.push({
+            imdbId,
+            personalRating: rating,
+            ranking: newRanking,
+            watchDate: new Date().toISOString().split('T')[0],
+            notes: '',
+            rewatch: false
+          })
+        }
+
+        storage.set('watched', watched)
+
+        // Remove from watchlist
+        const watchlist = storage.get('watchlist')
+        storage.set('watchlist', watchlist.filter(w => w.imdbId !== imdbId))
+      }
+    }
+
+    // Router
+    const router = {
+      navigate(view) {
+        console.log('[Router] Navigating to:', view)
+        state.currentView = view
+        state.ratingMovieId = null
+        window.location.hash = view
+        render()
+      },
+
+      init() {
+        const hash = window.location.hash.slice(1)
+        if (hash && ['browse', 'top100', 'recommendations'].includes(hash)) {
+          state.currentView = hash
+        }
+        window.addEventListener('hashchange', () => {
+          const newHash = window.location.hash.slice(1)
+          if (newHash && ['browse', 'top100', 'recommendations'].includes(newHash)) {
+            state.currentView = newHash
+            render()
+          }
+        })
+      }
+    }
+
+    // View renderers
+    const views = {
+      browse() {
+        console.log('[BrowseView] Rendering')
+        const movies = state.searchQuery
+          ? api.searchMovies(state.searchQuery)
+          : api.getMovies()
+
+        return `
+          <div class="search-controls">
+            <input
+              type="text"
+              class="search-input"
+              placeholder="Search movies by title or genre..."
+              value="${state.searchQuery}"
+              id="searchInput"
+            />
+            <button class="search-button" onclick="handleSearch()">Search</button>
+            <button class="search-button" onclick="handleClearSearch()">Clear</button>
+          </div>
+
+          <div class="movies-grid">
+            ${movies.map(movie => `
+              <div class="movie-card">
+                <div class="movie-poster">${movie.emoji}</div>
+                <div class="movie-header">
+                  <h2>${movie.primaryTitle}</h2>
+                  ${movie.averageRating ? `<span class="rating">⭐ ${movie.averageRating}/10</span>` : ''}
+                </div>
+                <div class="movie-info">
+                  ${movie.startYear ? `<p class="year">📅 ${movie.startYear}</p>` : ''}
+                  ${movie.runtimeMinutes ? `<p class="runtime">⏱️ ${movie.runtimeMinutes} min</p>` : ''}
+                  ${movie.genres ? `<p class="genre">🎭 ${movie.genres}</p>` : ''}
+                  ${movie.numVotes ? `<p class="votes">👥 ${movie.numVotes.toLocaleString()} votes</p>` : ''}
+                  ${movie.personalRating ? `<p class="personal-rating-inline" style="color: #61dafb; font-weight: bold;">Your Rating: ${movie.personalRating}/10</p>` : ''}
+                </div>
+                <div class="action-buttons">
+                  ${!movie.inWatchlist && !movie.watched ? `
+                    <button class="add-button" onclick="handleAddToWatchlist('${movie.tconst}')">
+                      ➕ Add to Watchlist
+                    </button>
+                  ` : ''}
+
+                  ${!movie.watched && state.ratingMovieId !== movie.tconst ? `
+                    <button class="seen-button" onclick="handleMarkAsSeen('${movie.tconst}')">
+                      ✓ Seen
+                    </button>
+                  ` : ''}
+
+                  ${state.ratingMovieId === movie.tconst ? `
+                    <div class="star-rating">
+                      ${[6, 7, 8, 9, 10].map(rating => `
+                        <button class="star-button" onclick="handleRateMovie('${movie.tconst}', ${rating})">
+                          ★ ${rating}
+                        </button>
+                      `).join('')}
+                      <button class="cancel-rating" onclick="handleCancelRating()">Cancel</button>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `
+      },
+
+      top100() {
+        console.log('[Top100View] Rendering')
+        const movies = api.getTopRanked()
+
+        if (movies.length === 0) {
+          return '<div class="empty-recommendations"><h3>No Ranked Movies Yet</h3><p>Rate some movies from the Browse page to build your top list!</p></div>'
+        }
+
+        return `
+          <div class="movies-list">
+            ${movies.map((movie, index) => `
+              <div class="list-item ${state.highlightedMovieId === movie.tconst ? 'highlighted' : ''}" id="movie-${movie.tconst}">
+                <div class="list-rank">${movie.ranking}</div>
+                <div class="list-poster">${movie.emoji}</div>
+                <div class="list-content">
+                  <h2 class="list-title">${movie.primaryTitle}</h2>
+                  <div class="list-meta">
+                    ${movie.startYear ? `<span>${movie.startYear}</span>` : ''}
+                    ${movie.runtimeMinutes ? `<span>${movie.runtimeMinutes} min</span>` : ''}
+                    ${movie.genres ? `<span>${movie.genres}</span>` : ''}
+                  </div>
+                  <div class="list-rating">
+                    ${movie.averageRating ? `<span class="imdb-rating">${movie.averageRating}</span>` : ''}
+                    ${movie.personalRating ? `<span class="personal-rating-inline">Your Rating: ${movie.personalRating}/10</span>` : ''}
+                  </div>
+                </div>
+                <div class="list-actions">
+                  <button
+                    class="arrow-button"
+                    onclick="handleMoveUp(${index})"
+                    ${index === 0 ? 'disabled' : ''}
+                    title="Move up"
+                  >▲</button>
+                  <button
+                    class="arrow-button"
+                    onclick="handleMoveDown(${index})"
+                    ${index === movies.length - 1 ? 'disabled' : ''}
+                    title="Move down"
+                  >▼</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `
+      },
+
+      recommendations() {
+        console.log('[RecommendationsView] Rendering')
+        const recommendations = api.getRecommendations()
+
+        return `
+          <div class="recommendations-header">
+            <h2>Personalized Recommendations</h2>
+            <button
+              class="generate-button"
+              onclick="handleGenerateRecommendations()"
+              ${state.isGenerating ? 'disabled' : ''}
+            >
+              ${state.isGenerating ? 'Generating...' : '🔄 Generate New Recommendations'}
+            </button>
+          </div>
+
+          ${recommendations.length === 0 && !state.isGenerating ? `
+            <div class="empty-recommendations">
+              <h3>No Recommendations Yet</h3>
+              <p>Click the "Generate New Recommendations" button above to get personalized movie suggestions!</p>
+            </div>
+          ` : ''}
+
+          <div class="movies-grid">
+            ${recommendations.map(rec => `
+              <div class="movie-card">
+                <div class="movie-poster">${rec.emoji}</div>
+                <div class="movie-header">
+                  <h2>${rec.primaryTitle}</h2>
+                  ${rec.averageRating ? `<span class="rating">⭐ ${rec.averageRating}/10</span>` : ''}
+                </div>
+                <div class="movie-info">
+                  ${rec.startYear ? `<p class="year">📅 ${rec.startYear}</p>` : ''}
+                  ${rec.runtimeMinutes ? `<p class="runtime">⏱️ ${rec.runtimeMinutes} min</p>` : ''}
+                  ${rec.genres ? `<p class="genre">🎭 ${rec.genres}</p>` : ''}
+                  ${rec.numVotes ? `<p class="votes">👥 ${rec.numVotes.toLocaleString()} votes</p>` : ''}
+                </div>
+
+                ${rec.recommendationScore ? `
+                  <div class="recommendation-score">
+                    <strong>Match Score: ${rec.recommendationScore.toFixed(1)}</strong>
+                  </div>
+                ` : ''}
+
+                ${rec.recommendationReason ? `
+                  <div class="recommendation-reason">
+                    ${rec.recommendationReason}
+                  </div>
+                ` : ''}
+
+                <div class="action-buttons">
+                  ${!rec.inWatchlist && !rec.watched ? `
+                    <button class="add-button" onclick="handleAddToWatchlist('${rec.tconst}')">
+                      ➕ Add to Watchlist
+                    </button>
+                  ` : ''}
+
+                  ${!rec.watched && state.ratingMovieId !== rec.tconst ? `
+                    <button class="seen-button" onclick="handleMarkAsSeen('${rec.tconst}')">
+                      ✓ Seen
+                    </button>
+                  ` : ''}
+
+                  ${state.ratingMovieId === rec.tconst ? `
+                    <div class="star-rating">
+                      ${[6, 7, 8, 9, 10].map(rating => `
+                        <button class="star-button" onclick="handleRateMovie('${rec.tconst}', ${rating})">
+                          ★ ${rating}
+                        </button>
+                      `).join('')}
+                      <button class="cancel-rating" onclick="handleCancelRating()">Cancel</button>
+                    </div>
+                  ` : ''}
+
+                  <button class="dismiss-button" onclick="handleDismissRecommendation('${rec.imdbId}')">
+                    ✕ Not Interested
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `
+      }
+    }
+
+    // Event handlers
+    function handleSearch() {
+      const input = document.getElementById('searchInput')
+      state.searchQuery = input.value
+      console.log('[BrowseView] Search:', state.searchQuery)
+      render()
+    }
+
+    function handleClearSearch() {
+      state.searchQuery = ''
+      console.log('[BrowseView] Clear search')
+      render()
+    }
+
+    function handleAddToWatchlist(imdbId) {
+      console.log('[Action] Add to watchlist:', imdbId)
+      api.addToWatchlist(imdbId)
+      render()
+    }
+
+    function handleMarkAsSeen(imdbId) {
+      console.log('[Action] Mark as seen:', imdbId)
+      state.ratingMovieId = imdbId
+      render()
+    }
+
+    function handleRateMovie(imdbId, rating) {
+      console.log('[Action] Rate movie:', imdbId, rating)
+      api.markAsWatched(imdbId, rating)
+      state.ratingMovieId = null
+      render()
+    }
+
+    function handleCancelRating() {
+      console.log('[Action] Cancel rating')
+      state.ratingMovieId = null
+      render()
+    }
+
+    function handleMoveUp(index) {
+      console.log('[Action] Move up:', index)
+      const movies = api.getTopRanked()
+      if (index === 0) return
+
+      const current = movies[index]
+      const previous = movies[index - 1]
+
+      // Swap rankings
+      const tempRank = current.ranking
+      current.ranking = previous.ranking
+      previous.ranking = tempRank
+
+      // Update storage
+      api.markAsWatched(current.imdbId, current.personalRating, previous.ranking)
+      api.markAsWatched(previous.imdbId, previous.personalRating, tempRank)
+
+      // Highlight and render
+      state.highlightedMovieId = current.imdbId
+      render()
+
+      // Scroll to keep item in view
+      setTimeout(() => {
+        const element = document.getElementById(`movie-${current.imdbId}`)
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        }
+      }, 50)
+
+      // Remove highlight
+      setTimeout(() => {
+        state.highlightedMovieId = null
+        render()
+      }, 1000)
+    }
+
+    function handleMoveDown(index) {
+      console.log('[Action] Move down:', index)
+      const movies = api.getTopRanked()
+      if (index === movies.length - 1) return
+
+      const current = movies[index]
+      const next = movies[index + 1]
+
+      // Swap rankings
+      const tempRank = current.ranking
+      current.ranking = next.ranking
+      next.ranking = tempRank
+
+      // Update storage
+      api.markAsWatched(current.imdbId, current.personalRating, next.ranking)
+      api.markAsWatched(next.imdbId, next.personalRating, tempRank)
+
+      // Highlight and render
+      state.highlightedMovieId = current.imdbId
+      render()
+
+      // Scroll to keep item in view
+      setTimeout(() => {
+        const element = document.getElementById(`movie-${current.imdbId}`)
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        }
+      }, 50)
+
+      // Remove highlight
+      setTimeout(() => {
+        state.highlightedMovieId = null
+        render()
+      }, 1000)
+    }
+
+    function handleGenerateRecommendations() {
+      console.log('[Action] Generate recommendations')
+      state.isGenerating = true
+      render()
+
+      setTimeout(() => {
+        api.generateRecommendations()
+        state.isGenerating = false
+        render()
+      }, 2000)
+    }
+
+    function handleDismissRecommendation(imdbId) {
+      console.log('[Action] Dismiss recommendation:', imdbId)
+      api.dismissRecommendation(imdbId)
+      render()
+    }
+
+    // Main render function
+    function render() {
+      const main = document.getElementById('main')
+      const viewRenderer = views[state.currentView]
+
+      if (viewRenderer) {
+        main.innerHTML = viewRenderer()
+      }
+
+      // Update active nav link
+      document.querySelectorAll('.nav-link').forEach((link, index) => {
+        const views = ['browse', 'top100', 'recommendations']
+        if (views[index] === state.currentView) {
+          link.classList.add('active')
+        } else {
+          link.classList.remove('active')
+        }
+      })
+
+      // Set up search input listener
+      const searchInput = document.getElementById('searchInput')
+      if (searchInput) {
+        searchInput.addEventListener('keyup', (e) => {
+          if (e.key === 'Enter') {
+            handleSearch()
+          }
+        })
+      }
+    }
+
+    // Initialize app
+    console.log('[Wireframe] Initializing storage...')
+    storage.init()
+    console.log('[Wireframe] Initializing router...')
+    router.init()
+    console.log('[Wireframe] Initial render...')
+    render()
+    console.log('[Wireframe] App ready!')
+  </script>
+</body>
+</html>
